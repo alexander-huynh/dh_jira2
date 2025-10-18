@@ -1,0 +1,24 @@
+modules:
+  jira:issuePanel:
+    - key: dh-jira-hello-world-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: dh_jira Forge App for DubHacks
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/1b85ff44-6ec2-425b-b6c7-28002669fc44
+permissions:
+  scopes:
+    - read:jira-work
